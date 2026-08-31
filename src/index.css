@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #f8f6f1;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f1ede4;
+    --bg-glass: rgba(255, 255, 255, 0.88);
+    --border-subtle: rgba(20, 23, 29, 0.08);
+    --border-focus: rgba(20, 23, 29, 0.22);
+    --text-primary: #12151a;
+    --text-secondary: #4a5260;
+    --text-tertiary: #7e8796;
+    --accent-amber: #c46816;
+    --accent-saffron: #cf6d17;
+    --accent-blue: #2a5288;
+    --accent-burgundy: #7a2638;
+    --accent-green: #235c36;
+    --accent-violet: #5c4794;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-title {
+    font-family: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  }
+
+  .font-display {
+    font-family: 'Cinzel', 'Instrument Serif', Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-editorial {
+    font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+  }
+}
+
+/* Atmospheric Mist & Glow for Cutouts & Images */
+.image-glow-mist {
+  position: relative;
+}
+
+.image-glow-mist::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle, rgba(207, 109, 23, 0.18) 0%, rgba(248, 246, 241, 0.8) 55%, transparent 75%);
+  filter: blur(28px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cutout-glow-warm {
+  filter: drop-shadow(0 20px 35px rgba(207, 109, 23, 0.16)) drop-shadow(0 4px 12px rgba(20, 23, 29, 0.08));
+}
+
+.cutout-soft-bottom {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.vignette-soft {
+  box-shadow: inset 0 0 40px rgba(248, 246, 241, 0.5);
+}
+
+/* Subtle Film Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism restrained */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-2px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 145, 160, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 145, 160, 0.45);
+}

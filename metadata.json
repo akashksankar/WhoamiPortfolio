@@ -1,0 +1,6 @@
+{
+  "name": "Akash Sankar — Digital Mind & Identity Archive",
+  "description": "An immersive, editorial interactive digital mind and personal identity portfolio of Akash Sankar, exploring philosophy, law, politics, human behaviour, culture, and creative technology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
